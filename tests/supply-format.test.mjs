@@ -8,6 +8,8 @@ test("formats non-Namada chart values as whole tokens (data is micro-denom / 1e6
   assert.equal(formatSupplyAmount(5_000, "Atom"), "5K");
   // Usdc "12758409837" uusdc = 12,758.409837 USDC, not 12.8B
   assert.equal(formatSupplyAmount(12758.409837, "Usdc"), "12.8K");
+  // small amounts must not round to 0
+  assert.equal(formatSupplyAmount(0.01, "Usdc"), "0.01");
 });
 
 test("keeps Namada chart values in whole NAM", () => {

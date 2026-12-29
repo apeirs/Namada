@@ -15,7 +15,7 @@ export function formatSupplyAmount(value: number, _tokenId?: string): string {
   if (!Number.isFinite(value)) return "—";
   const amount = value;
   const unit = units.find(({ value: threshold }) => Math.abs(amount) >= threshold);
-  if (!unit) return amount.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  if (!unit) return amount.toLocaleString("en-US", Math.abs(amount) < 1 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 1 });
   return `${(amount / unit.value).toLocaleString("en-US", {
     maximumFractionDigits: 1,
   })}${unit.suffix}`;
